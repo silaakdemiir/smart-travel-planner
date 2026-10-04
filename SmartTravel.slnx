@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SmartTravel.Core/SmartTravel.Core.csproj" />
+  <Project Path="SmartTravel.Data/SmartTravel.Data.csproj" />
+  <Project Path="SmartTravel.Desktop/SmartTravel.Desktop.csproj" />
+</Solution>
