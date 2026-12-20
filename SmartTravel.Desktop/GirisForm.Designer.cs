@@ -92,8 +92,11 @@
             Controls.Add(txtSifre);
             Controls.Add(txtEposta);
             Controls.Add(lblBaslik);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "GirisForm";
-            Text = "GirisForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Seyahat Rehberi - Giriş";
             ((System.ComponentModel.ISupportInitialize)txtEposta.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtSifre.Properties).EndInit();
             ResumeLayout(false);
