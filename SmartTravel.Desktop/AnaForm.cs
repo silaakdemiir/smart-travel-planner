@@ -34,6 +34,7 @@ namespace SmartTravel.Desktop
             try
             {
                 gridSehirler.DataSource = _sehirServisi.Listele();
+                gridView1.Columns["Id"].Visible = false;
             }
             catch (Exception ex)
             {
