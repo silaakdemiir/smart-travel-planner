@@ -24,6 +24,7 @@ namespace SmartTravel.Desktop
             btnEkle.Click += btnEkle_Click;
             btnSil.Click += btnSil_Click;
             btnYenile.Click += btnYenile_Click;
+            gridView1.RowUpdated += GridView1_RowUpdated;
 
             SehirleriYukle();
         }
@@ -88,6 +89,23 @@ namespace SmartTravel.Desktop
         private void btnYenile_Click(object sender, EventArgs e)
         {
             SehirleriYukle();
+        }
+
+        private void GridView1_RowUpdated(object sender, DevExpress.XtraGrid.Views.Base.RowObjectEventArgs e)
+        {
+            try
+            {
+                Sehir? sehir = e.Row as Sehir;
+                if (sehir != null)
+                {
+                    _sehirServisi.Guncelle(sehir);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Hata");
+                SehirleriYukle();
+            }
         }
     }
 }
