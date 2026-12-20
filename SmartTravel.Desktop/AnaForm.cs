@@ -25,6 +25,7 @@ namespace SmartTravel.Desktop
             btnSil.Click += btnSil_Click;
             btnYenile.Click += btnYenile_Click;
             btnMekanlar.Click += btnMekanlar_Click;
+            btnRotalar.Click += btnRotalar_Click;
             gridView1.RowUpdated += GridView1_RowUpdated;
 
             SehirleriYukle();
@@ -97,6 +98,12 @@ namespace SmartTravel.Desktop
         {
             MekanForm mekanForm = new MekanForm();
             mekanForm.ShowDialog();
+        }
+
+        private void btnRotalar_Click(object sender, EventArgs e)
+        {
+            RotaForm rotaForm = new RotaForm(_kullanici);
+            rotaForm.ShowDialog();
         }
 
         private void GridView1_RowUpdated(object sender, DevExpress.XtraGrid.Views.Base.RowObjectEventArgs e)

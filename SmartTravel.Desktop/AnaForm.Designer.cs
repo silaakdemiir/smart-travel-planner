@@ -34,6 +34,7 @@
             btnSil = new DevExpress.XtraEditors.SimpleButton();
             btnYenile = new DevExpress.XtraEditors.SimpleButton();
             btnMekanlar = new DevExpress.XtraEditors.SimpleButton();
+            btnRotalar = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)gridSehirler).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
             SuspendLayout();
@@ -91,11 +92,20 @@
             btnMekanlar.TabIndex = 4;
             btnMekanlar.Text = "Mekanlar";
             // 
+            // btnRotalar
+            // 
+            btnRotalar.Location = new Point(12, 246);
+            btnRotalar.Name = "btnRotalar";
+            btnRotalar.Size = new Size(103, 32);
+            btnRotalar.TabIndex = 10;
+            btnRotalar.Text = "Rotalarım";
+            // 
             // AnaForm
             // 
             AutoScaleDimensions = new SizeF(7F, 16F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(700, 360);
+            Controls.Add(btnRotalar);
             Controls.Add(btnMekanlar);
             Controls.Add(btnYenile);
             Controls.Add(btnSil);
@@ -117,5 +127,6 @@
         private DevExpress.XtraEditors.SimpleButton btnSil;
         private DevExpress.XtraEditors.SimpleButton btnYenile;
         private DevExpress.XtraEditors.SimpleButton btnMekanlar;
+        private DevExpress.XtraEditors.SimpleButton btnRotalar;
     }
 }
