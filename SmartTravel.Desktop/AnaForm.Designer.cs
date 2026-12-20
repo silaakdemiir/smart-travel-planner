@@ -33,57 +33,75 @@
             btnEkle = new DevExpress.XtraEditors.SimpleButton();
             btnSil = new DevExpress.XtraEditors.SimpleButton();
             btnYenile = new DevExpress.XtraEditors.SimpleButton();
+            btnMekanlar = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)gridSehirler).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
             SuspendLayout();
             // 
             // gridSehirler
             // 
-            gridSehirler.Location = new Point(12, 24);
+            gridSehirler.EmbeddedNavigator.Margin = new Padding(3, 2, 3, 2);
+            gridSehirler.Location = new Point(10, 19);
             gridSehirler.MainView = gridView1;
+            gridSehirler.Margin = new Padding(3, 2, 3, 2);
             gridSehirler.Name = "gridSehirler";
-            gridSehirler.Size = new Size(500, 250);
+            gridSehirler.Size = new Size(438, 200);
             gridSehirler.TabIndex = 0;
             gridSehirler.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView1 });
             // 
             // gridView1
             // 
+            gridView1.DetailHeight = 280;
             gridView1.GridControl = gridSehirler;
             gridView1.Name = "gridView1";
+            gridView1.OptionsEditForm.PopupEditFormWidth = 700;
             // 
             // btnEkle
             // 
-            btnEkle.Location = new Point(604, 24);
+            btnEkle.Location = new Point(528, 19);
+            btnEkle.Margin = new Padding(3, 2, 3, 2);
             btnEkle.Name = "btnEkle";
-            btnEkle.Size = new Size(118, 36);
+            btnEkle.Size = new Size(103, 29);
             btnEkle.TabIndex = 1;
             btnEkle.Text = "Yeni Şehir";
             // 
             // btnSil
             // 
-            btnSil.Location = new Point(604, 128);
+            btnSil.Location = new Point(528, 72);
+            btnSil.Margin = new Padding(3, 2, 3, 2);
             btnSil.Name = "btnSil";
-            btnSil.Size = new Size(118, 36);
+            btnSil.Size = new Size(103, 29);
             btnSil.TabIndex = 2;
             btnSil.Text = "Seçileni Sil";
             // 
             // btnYenile
             // 
-            btnYenile.Location = new Point(604, 226);
+            btnYenile.Location = new Point(528, 131);
+            btnYenile.Margin = new Padding(3, 2, 3, 2);
             btnYenile.Name = "btnYenile";
-            btnYenile.Size = new Size(118, 36);
+            btnYenile.Size = new Size(103, 29);
             btnYenile.TabIndex = 3;
             btnYenile.Text = "Yenile";
             // 
+            // btnMekanlar
+            // 
+            btnMekanlar.Location = new Point(528, 187);
+            btnMekanlar.Name = "btnMekanlar";
+            btnMekanlar.Size = new Size(103, 32);
+            btnMekanlar.TabIndex = 4;
+            btnMekanlar.Text = "Mekanlar";
+            // 
             // AnaForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 16F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(700, 360);
+            Controls.Add(btnMekanlar);
             Controls.Add(btnYenile);
             Controls.Add(btnSil);
             Controls.Add(btnEkle);
             Controls.Add(gridSehirler);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "AnaForm";
             Text = "AnaForm";
             ((System.ComponentModel.ISupportInitialize)gridSehirler).EndInit();
@@ -98,5 +116,6 @@
         private DevExpress.XtraEditors.SimpleButton btnEkle;
         private DevExpress.XtraEditors.SimpleButton btnSil;
         private DevExpress.XtraEditors.SimpleButton btnYenile;
+        private DevExpress.XtraEditors.SimpleButton btnMekanlar;
     }
 }
