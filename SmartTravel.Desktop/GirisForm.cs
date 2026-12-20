@@ -36,7 +36,10 @@ namespace SmartTravel.Desktop
                     return;
                 }
 
-                MessageBox.Show("Hoş geldin, " + kullanici.TamAd, "Giriş Başarılı");
+                AnaForm ana = new AnaForm(kullanici);
+                this.Hide();
+                ana.ShowDialog();
+                this.Close();
             }
             catch (Exception ex)
             {
