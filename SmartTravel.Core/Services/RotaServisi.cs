@@ -40,7 +40,7 @@ public class RotaServisi
         return sonuc;
     }
 
-    public void RotaOlustur(int kullaniciId, string ad, DateTime baslangic, DateTime bitis, decimal butce)
+    public Rota RotaOlustur(int kullaniciId, string ad, DateTime baslangic, DateTime bitis, decimal butce)
     {
         if (string.IsNullOrWhiteSpace(ad))
         {
@@ -62,11 +62,11 @@ public class RotaServisi
         rota.BitisTarihi = bitis;
         rota.Butce = butce;
         _rotaRepo.Ekle(rota);
+        return rota;
     }
 
     public void RotaSil(Rota rota)
     {
-        // Önce rotanın mekan kayıtlarını sil
         foreach (RotaMekan rm in _rotaMekanRepo.TumunuGetir())
         {
             if (rm.RotaId == rota.Id)
