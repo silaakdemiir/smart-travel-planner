@@ -26,6 +26,10 @@ namespace SmartTravel.Desktop
         public YapayZekaForm(Kullanici kullanici)
         {
             InitializeComponent();
+            memoSonuc.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            btnOner.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnKaydet.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblDurum.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             _kullanici = kullanici;
             this.Text = "Akıllı Rota Asistanı";
 
@@ -117,7 +121,7 @@ namespace SmartTravel.Desktop
                 _sonGun = gun;
                 _sonButce = butce;
 
-                SonucuGoster(oneri, mekanlar);
+                SonucuGoster(oneri, mekanlar, gun);
                 btnKaydet.Enabled = true;
                 lblDurum.Text = "Öneri hazır.";
             }
@@ -132,7 +136,7 @@ namespace SmartTravel.Desktop
             }
         }
 
-        private void SonucuGoster(RotaOnerisi oneri, List<Mekan> mekanlar)
+        private void SonucuGoster(RotaOnerisi oneri, List<Mekan> mekanlar, int gunSayisi)
         {
             Dictionary<int, Mekan> sozluk = new Dictionary<int, Mekan>();
             foreach (Mekan m in mekanlar)
@@ -156,6 +160,17 @@ namespace SmartTravel.Desktop
                 }
                 sb.AppendLine();
             }
+
+            int gece = Math.Max(1, gunSayisi - 1);
+            if (oneri.KonaklamaId != 0 && sozluk.ContainsKey(oneri.KonaklamaId))
+            {
+                Mekan otel = sozluk[oneri.KonaklamaId];
+                sb.AppendLine("--- Konaklama ---");
+                sb.AppendLine("- " + otel.Ad + " - " + otel.OrtalamaFiyat + " TL x " + gece + " gece");
+                sb.AppendLine();
+                toplam += otel.OrtalamaFiyat * gece;
+            }
+
             sb.AppendLine("Tahmini toplam: " + toplam + " TL");
             memoSonuc.Text = sb.ToString();
         }
@@ -174,6 +189,11 @@ namespace SmartTravel.Desktop
                 DateTime bitis = DateTime.Today.AddDays(_sonGun - 1);
 
                 Rota rota = _rotaServisi.RotaOlustur(_kullanici.Id, ad, baslangic, bitis, _sonButce);
+
+                if (_sonOneri.KonaklamaId != 0)
+                {
+                    _rotaServisi.MekanEkle(rota, _sonOneri.KonaklamaId, 1);
+                }
 
                 foreach (OneriGunu g in _sonOneri.Gunler)
                 {

@@ -15,7 +15,12 @@ namespace SmartTravel.Desktop
         {
             InitializeComponent();
             _kullanici = kullanici;
-            this.Text = "Seyahat Rehberi - " + kullanici.TamAd;
+            this.Text = "Şehirler";
+
+            gridSehirler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            btnEkle.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnSil.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnYenile.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 
             AppDbContext context = new AppDbContext();
             Repository<Sehir> repository = new Repository<Sehir>(context);
@@ -24,12 +29,19 @@ namespace SmartTravel.Desktop
             btnEkle.Click += btnEkle_Click;
             btnSil.Click += btnSil_Click;
             btnYenile.Click += btnYenile_Click;
-            btnMekanlar.Click += btnMekanlar_Click;
-            btnRotalar.Click += btnRotalar_Click;
-            btnAsistan.Click += btnAsistan_Click;
             gridView1.RowUpdated += GridView1_RowUpdated;
 
             SehirleriYukle();
+        }
+
+        public void YeniKayit()
+        {
+            btnEkle.PerformClick();
+        }
+
+        public void KayitSil()
+        {
+            btnSil.PerformClick();
         }
 
         private void SehirleriYukle()
@@ -68,9 +80,7 @@ namespace SmartTravel.Desktop
         {
             try
             {
-                Sehir? secili = gridSehirler.MainView is DevExpress.XtraGrid.Views.Grid.GridView gv
-                    ? gv.GetFocusedRow() as Sehir
-                    : null;
+                Sehir? secili = gridView1.GetFocusedRow() as Sehir;
 
                 if (secili == null)
                 {
@@ -93,24 +103,6 @@ namespace SmartTravel.Desktop
         private void btnYenile_Click(object sender, EventArgs e)
         {
             SehirleriYukle();
-        }
-
-        private void btnMekanlar_Click(object sender, EventArgs e)
-        {
-            MekanForm mekanForm = new MekanForm();
-            mekanForm.ShowDialog();
-        }
-
-        private void btnRotalar_Click(object sender, EventArgs e)
-        {
-            RotaForm rotaForm = new RotaForm(_kullanici);
-            rotaForm.ShowDialog();
-        }
-
-        private void btnAsistan_Click(object sender, EventArgs e)
-        {
-            YapayZekaForm asistanForm = new YapayZekaForm(_kullanici);
-            asistanForm.ShowDialog();
         }
 
         private void GridView1_RowUpdated(object sender, DevExpress.XtraGrid.Views.Base.RowObjectEventArgs e)

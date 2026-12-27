@@ -1,17 +1,16 @@
-namespace SmartTravel.Desktop;
+using DevExpress.XtraEditors;
 
-static class Program
+namespace SmartTravel.Desktop
 {
-    /// <summary>
-    ///  The main entry point for the application.
-    /// </summary>
-    [STAThread]
-    static void Main()
+    internal static class Program
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
-        ApplicationConfiguration.Initialize();
-        DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle("Basic");
-        Application.Run(new GirisForm());
-    }    
+        [STAThread]
+        static void Main()
+        {
+            ApplicationConfiguration.Initialize();
+            WindowsFormsSettings.DefaultFont = new System.Drawing.Font("Segoe UI", 10);
+            DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle("Visual Studio 2013 Light");
+            Application.Run(new GirisForm());
+        }
+    }
 }

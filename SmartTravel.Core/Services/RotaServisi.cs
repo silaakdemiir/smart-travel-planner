@@ -80,6 +80,18 @@ public class RotaServisi
     public List<RotaSatiri> RotaSatirlari(int rotaId)
     {
         List<RotaSatiri> sonuc = new List<RotaSatiri>();
+
+        int gece = 1;
+        Rota? rota = _rotaRepo.IdyeGoreGetir(rotaId);
+        if (rota != null)
+        {
+            gece = (rota.BitisTarihi.Date - rota.BaslangicTarihi.Date).Days;
+            if (gece < 1)
+            {
+                gece = 1;
+            }
+        }
+
         foreach (RotaMekan rm in _rotaMekanRepo.TumunuGetir())
         {
             if (rm.RotaId != rotaId) continue;
@@ -94,6 +106,13 @@ public class RotaServisi
             satir.Tur = mekan.Tur;
             satir.Fiyat = mekan.OrtalamaFiyat;
             satir.Kayit = rm;
+
+            if (mekan is Konaklama)
+            {
+                satir.Fiyat = mekan.OrtalamaFiyat * gece;
+                satir.MekanAdi = mekan.Ad + " (" + mekan.OrtalamaFiyat + " TL x " + gece + " gece)";
+            }
+
             sonuc.Add(satir);
         }
         return sonuc.OrderBy(s => s.Gun).ThenBy(s => s.Sira).ToList();

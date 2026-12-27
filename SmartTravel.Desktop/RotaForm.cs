@@ -22,6 +22,17 @@ namespace SmartTravel.Desktop
         public RotaForm(Kullanici kullanici)
         {
             InitializeComponent();
+            gridRotaMekanlari.Height = this.ClientSize.Height - gridRotaMekanlari.Top - 50;
+            lblMaliyet.Location = new Point(gridRotaMekanlari.Left, gridRotaMekanlari.Bottom + 10);
+            lblMaliyet.Appearance.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+
+            gridRotalar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            gridRotaMekanlari.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            lblMaliyet.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnRotaEkle.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnRotaSil.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnMekanEkle.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnMekanCikar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             _kullanici = kullanici;
             this.Text = "Rota Planlama";
 
@@ -43,6 +54,16 @@ namespace SmartTravel.Desktop
 
             MekanlariYukle();
             RotalariYukle();
+        }
+
+        public void YeniKayit()
+        {
+            btnRotaEkle.PerformClick();
+        }
+
+        public void KayitSil()
+        {
+            btnRotaSil.PerformClick();
         }
 
         private void MekanlariYukle()

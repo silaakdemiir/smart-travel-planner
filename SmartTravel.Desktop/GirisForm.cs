@@ -36,7 +36,7 @@ namespace SmartTravel.Desktop
                     return;
                 }
 
-                AnaForm ana = new AnaForm(kullanici);
+                AnaPanel ana = new AnaPanel(kullanici);
                 this.Hide();
                 ana.ShowDialog();
                 this.Close();

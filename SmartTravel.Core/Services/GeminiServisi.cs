@@ -23,6 +23,8 @@ public class GeminiServisi : IYapayZekaServisi
             model = "gemini-3.5-flash-lite";
         }
 
+        int gece = Math.Max(1, gunSayisi - 1);
+
         StringBuilder sb = new StringBuilder();
         sb.AppendLine("Sen bir seyahat planlama asistanısın.");
         sb.AppendLine("Şehir: " + sehir.Ad);
@@ -35,9 +37,12 @@ public class GeminiServisi : IYapayZekaServisi
             sb.AppendLine(m.Id + " | " + m.Ad + " | " + m.Tur + " | " + m.OrtalamaFiyat + " TL");
         }
         sb.AppendLine("Sadece listedeki Id değerlerini kullan. Aynı mekanı iki kez kullanma.");
-        sb.AppendLine("Toplam fiyat bütçeyi aşmasın.");
+        sb.AppendLine("Konaklama türündeki mekanların fiyatı GECELİKTİR.");
+        sb.AppendLine("Gezi boyunca sadece BİR konaklama seç, Id'sini konaklamaId alanına yaz, konaklamayı gün listelerine koyma.");
+        sb.AppendLine("Toplam maliyet = gezi ve yemek fiyatları + konaklama fiyatı x " + gece + " gece. Bütçeyi aşma.");
+        sb.AppendLine("Her güne en az bir mekan koy, yemek ve gezi dengeli olsun.");
         sb.AppendLine("Cevabı sadece şu JSON biçiminde ver:");
-        sb.AppendLine("{\"aciklama\": \"kısa açıklama\", \"gunler\": [{\"gun\": 1, \"mekanIdler\": [1, 2]}]}");
+        sb.AppendLine("{\"aciklama\": \"kısa açıklama\", \"konaklamaId\": 3, \"gunler\": [{\"gun\": 1, \"mekanIdler\": [1, 2]}]}");
 
         string istekMetni = "{\"contents\":[{\"parts\":[{\"text\":" + JsonSerializer.Serialize(sb.ToString()) + "}]}],\"generationConfig\":{\"responseMimeType\":\"application/json\"}}";
 
@@ -94,20 +99,38 @@ public class GeminiServisi : IYapayZekaServisi
             foreach (int id in gun.MekanIdler)
             {
                 bool listedeVar = false;
+                bool konaklamaMi = false;
                 foreach (Mekan m in mekanlar)
                 {
                     if (m.Id == id)
                     {
                         listedeVar = true;
+                        if (m is Konaklama)
+                        {
+                            konaklamaMi = true;
+                        }
                     }
                 }
-                if (listedeVar && !kullanilanlar.Contains(id))
+                if (listedeVar && !konaklamaMi && !kullanilanlar.Contains(id))
                 {
                     temiz.Add(id);
                     kullanilanlar.Add(id);
                 }
             }
             gun.MekanIdler = temiz;
+        }
+
+        bool konaklamaGecerli = false;
+        foreach (Mekan m in mekanlar)
+        {
+            if (m.Id == oneri.KonaklamaId && m is Konaklama)
+            {
+                konaklamaGecerli = true;
+            }
+        }
+        if (!konaklamaGecerli)
+        {
+            oneri.KonaklamaId = 0;
         }
 
         return oneri;

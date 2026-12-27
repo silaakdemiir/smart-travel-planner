@@ -16,6 +16,10 @@ namespace SmartTravel.Desktop
         public MekanForm()
         {
             InitializeComponent();
+            gridMekanlar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            btnEkle.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnSil.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnYenile.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.Text = "Mekan Yönetimi";
 
             AppDbContext context = new AppDbContext();
@@ -29,6 +33,16 @@ namespace SmartTravel.Desktop
             gridView1.RowUpdated += GridView1_RowUpdated;
 
             SehirleriYukle();
+        }
+
+        public void YeniKayit()
+        {
+            btnEkle.PerformClick();
+        }
+
+        public void KayitSil()
+        {
+            btnSil.PerformClick();
         }
 
         private void SehirleriYukle()

@@ -9,5 +9,6 @@ public class OneriGunu
 public class RotaOnerisi
 {
     public string Aciklama { get; set; } = string.Empty;
+    public int KonaklamaId { get; set; }
     public List<OneriGunu> Gunler { get; set; } = new List<OneriGunu>();
 }
