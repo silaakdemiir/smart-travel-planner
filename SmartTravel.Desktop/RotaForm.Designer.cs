@@ -39,6 +39,7 @@
             cmbMekan = new DevExpress.XtraEditors.ComboBoxEdit();
             txtGun = new DevExpress.XtraEditors.TextEdit();
             lblMaliyet = new DevExpress.XtraEditors.LabelControl();
+            btnPdf = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)gridRotalar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridRotaMekanlari).BeginInit();
@@ -103,7 +104,7 @@
             // 
             // btnMekanEkle
             // 
-            btnMekanEkle.Location = new Point(549, 203);
+            btnMekanEkle.Location = new Point(549, 170);
             btnMekanEkle.Margin = new Padding(3, 2, 3, 2);
             btnMekanEkle.Name = "btnMekanEkle";
             btnMekanEkle.Size = new Size(103, 29);
@@ -112,7 +113,7 @@
             // 
             // btnMekanCikar
             // 
-            btnMekanCikar.Location = new Point(549, 253);
+            btnMekanCikar.Location = new Point(549, 213);
             btnMekanCikar.Margin = new Padding(3, 2, 3, 2);
             btnMekanCikar.Name = "btnMekanCikar";
             btnMekanCikar.Size = new Size(103, 29);
@@ -140,18 +141,29 @@
             // 
             // lblMaliyet
             // 
-            lblMaliyet.Location = new Point(566, 311);
+            lblMaliyet.Location = new Point(573, 262);
             lblMaliyet.Margin = new Padding(3, 2, 3, 2);
             lblMaliyet.Name = "lblMaliyet";
             lblMaliyet.Size = new Size(48, 16);
             lblMaliyet.TabIndex = 8;
             lblMaliyet.Text = "Toplam:";
             // 
+            // btnPdf
+            // 
+            btnPdf.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnPdf.Location = new Point(549, 312);
+            btnPdf.Name = "btnPdf";
+            btnPdf.Size = new Size(103, 36);
+            btnPdf.TabIndex = 9;
+            btnPdf.Text = "PDF Aktar";
+            btnPdf.Click += simpleButton1_Click;
+            // 
             // RotaForm
             // 
             AutoScaleDimensions = new SizeF(7F, 16F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(700, 360);
+            Controls.Add(btnPdf);
             Controls.Add(lblMaliyet);
             Controls.Add(txtGun);
             Controls.Add(cmbMekan);
@@ -187,5 +199,6 @@
         private DevExpress.XtraEditors.ComboBoxEdit cmbMekan;
         private DevExpress.XtraEditors.TextEdit txtGun;
         private DevExpress.XtraEditors.LabelControl lblMaliyet;
+        private DevExpress.XtraEditors.SimpleButton btnPdf;
     }
 }

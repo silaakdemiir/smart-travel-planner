@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraPrinting;
+using DevExpress.XtraPrintingLinks;
 using SmartTravel.Core.Models;
 using SmartTravel.Core.Services;
 using SmartTravel.Data;
@@ -256,6 +258,62 @@ namespace SmartTravel.Desktop
 
                 _rotaServisi.MekanCikar(satir.Kayit);
                 RotaMekanlariYukle();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Hata");
+            }
+        }
+
+        private void simpleButton1_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Rota? rota = SeciliRota();
+                if (rota == null)
+                {
+                    MessageBox.Show("Önce bir rota seçin.", "Uyarı");
+                    return;
+                }
+
+                SaveFileDialog dialog = new SaveFileDialog();
+                dialog.Filter = "PDF dosyası|*.pdf";
+                dialog.FileName = rota.Ad + " Raporu.pdf";
+                if (dialog.ShowDialog() != DialogResult.OK) return;
+
+                decimal toplam = _rotaServisi.ToplamMaliyet(rota.Id);
+
+                string ustBilgi = "ROTA RAPORU: " + rota.Ad
+                    + "\nKullanıcı: " + _kullanici.TamAd
+                    + "\nTarih: " + rota.BaslangicTarihi.ToString("dd.MM.yyyy") + " - " + rota.BitisTarihi.ToString("dd.MM.yyyy")
+                    + "\nBütçe: " + rota.Butce + " TL";
+
+                string altBilgi = "Toplam maliyet: " + toplam + " TL"
+                    + "   |   Rapor tarihi: " + DateTime.Now.ToString("dd.MM.yyyy HH:mm");
+
+                PrintingSystem sistem = new PrintingSystem();
+                PrintableComponentLink baglanti = new PrintableComponentLink(sistem);
+                baglanti.Component = gridRotaMekanlari;
+                baglanti.Margins = new System.Drawing.Printing.Margins(60, 60, 150, 100);
+
+                baglanti.CreateMarginalHeaderArea += (s, args) =>
+                {
+                    args.Graph.Font = new Font("Segoe UI", 12, FontStyle.Bold);
+                    args.Graph.DrawString(ustBilgi, Color.Black, new RectangleF(0, 0, 600, 110), BorderSide.None);
+                };
+
+                baglanti.CreateMarginalFooterArea += (s, args) =>
+                {
+                    args.Graph.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+                    args.Graph.DrawString(altBilgi, Color.Black, new RectangleF(0, 0, 600, 40), BorderSide.None);
+                };
+
+                baglanti.CreateDocument();
+                baglanti.PrintingSystem.ExportToPdf(dialog.FileName);
+
+                System.Diagnostics.ProcessStartInfo bilgi = new System.Diagnostics.ProcessStartInfo(dialog.FileName);
+                bilgi.UseShellExecute = true;
+                System.Diagnostics.Process.Start(bilgi);
             }
             catch (Exception ex)
             {
