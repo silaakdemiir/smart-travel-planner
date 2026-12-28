@@ -31,27 +31,20 @@ namespace SmartTravel.Desktop
         {
             Panel banner = new Panel();
             banner.Dock = DockStyle.Top;
-            banner.Height = 190;
-            banner.BackColor = Color.FromArgb(0, 105, 148);
+            banner.Height = 105;
+            banner.BackColor = Color.FromArgb(55, 60, 68);
             this.Controls.Add(banner);
 
-            lblBaslik.Text = "Hoş geldin, " + _kullanici.Ad + "!";
-            lblBaslik.Appearance.Font = new Font("Segoe UI", 28, FontStyle.Bold);
+            lblBaslik.Text = "Hoş geldin, " + _kullanici.Ad;
+            lblBaslik.Appearance.Font = new Font("Segoe UI Semibold", 18);
             lblBaslik.Appearance.ForeColor = Color.White;
-            lblBaslik.Location = new Point(30, 20);
+            lblBaslik.Location = new Point(30, 12);
             lblBaslik.Visible = true;
             banner.Controls.Add(lblBaslik);
 
-            LabelControl lblAciklama = new LabelControl();
-            lblAciklama.Text = "Seyahatini planla, mekanları keşfet, yapay zekâ ile rota oluştur.";
-            lblAciklama.Appearance.Font = new Font("Segoe UI", 13);
-            lblAciklama.Appearance.ForeColor = Color.White;
-            lblAciklama.Location = new Point(33, 95);
-            banner.Controls.Add(lblAciklama);
-
-            lblIstatistik.Appearance.Font = new Font("Segoe UI", 13, FontStyle.Bold);
-            lblIstatistik.Appearance.ForeColor = Color.Gold;
-            lblIstatistik.Location = new Point(33, 140);
+            lblIstatistik.Appearance.Font = new Font("Segoe UI", 11);
+            lblIstatistik.Appearance.ForeColor = Color.Gainsboro;
+            lblIstatistik.Location = new Point(33, 65);
             lblIstatistik.Visible = true;
             banner.Controls.Add(lblIstatistik);
         }
@@ -61,11 +54,13 @@ namespace SmartTravel.Desktop
             tileControl1.Dock = DockStyle.Fill;
             tileControl1.BringToFront();
             tileControl1.AllowDrag = false;
-            tileControl1.ItemSize = 130;
+            tileControl1.ItemSize = 90;
             tileControl1.RowCount = 2;
             tileControl1.IndentBetweenItems = 12;
             tileControl1.IndentBetweenGroups = 40;
             tileControl1.VerticalContentAlignment = DevExpress.Utils.VertAlignment.Center;
+
+            tileControl1.HorizontalContentAlignment = DevExpress.Utils.HorzAlignment.Center;
 
             string yol = Path.Combine(AppContext.BaseDirectory, "Resources", "arkaplan.png");
             if (File.Exists(yol))
@@ -145,7 +140,7 @@ namespace SmartTravel.Desktop
             TileItemElement ust = new TileItemElement();
             ust.Text = baslik;
             ust.TextAlignment = TileItemContentAlignment.TopLeft;
-            ust.Appearance.Normal.Font = new Font("Segoe UI", 16, FontStyle.Bold);
+            ust.Appearance.Normal.Font = new Font("Segoe UI", 13, FontStyle.Bold);
             ust.Appearance.Normal.Options.UseFont = true;
             kart.Elements.Add(ust);
 

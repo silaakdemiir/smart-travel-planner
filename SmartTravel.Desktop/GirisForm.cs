@@ -1,10 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System;
+using System.Drawing;
+using System.Windows.Forms;
+using Microsoft.EntityFrameworkCore;
 using SmartTravel.Core.Interfaces;
 using SmartTravel.Core.Models;
 using SmartTravel.Core.Services;
 using SmartTravel.Data;
-using System;
-using System.Windows.Forms;
 
 namespace SmartTravel.Desktop
 {
@@ -15,16 +16,56 @@ namespace SmartTravel.Desktop
         public GirisForm()
         {
             InitializeComponent();
-            btnGiris.Click += btnGiris_Click;
-            btnKayit.Click += btnKayit_Click;
+            FormuDuzenle();
 
             AppDbContext context = new AppDbContext();
             context.Database.Migrate();
             Repository<Kullanici> repository = new Repository<Kullanici>(context);
             _kullaniciServisi = new KullaniciServisi(repository);
+
+            btnGiris.Click -= btnGiris_Click;
+            btnGiris.Click += btnGiris_Click;
+            btnKayit.Click -= btnKayit_Click;
+            btnKayit.Click += btnKayit_Click;
         }
 
-        private void btnGiris_Click(object sender, EventArgs e)
+        private void FormuDuzenle()
+        {
+            this.ClientSize = new Size(500, 390);
+            this.StartPosition = FormStartPosition.CenterScreen;
+
+            lblBaslik.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblBaslik.Appearance.Font = new Font("Segoe UI Semibold", 18);
+            lblBaslik.Appearance.ForeColor = Color.FromArgb(0, 105, 148);
+            lblBaslik.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            lblBaslik.Appearance.Options.UseTextOptions = true;
+            lblBaslik.Location = new Point(0, 30);
+            lblBaslik.Size = new Size(500, 55);
+
+            txtEposta.Properties.NullValuePrompt = "E-posta";
+            txtEposta.Properties.Appearance.Font = new Font("Segoe UI", 11);
+            txtEposta.Location = new Point(70, 110);
+            txtEposta.Width = 360;
+
+            txtSifre.Properties.NullValuePrompt = "Şifre";
+            txtSifre.Properties.UseSystemPasswordChar = true;
+            txtSifre.Properties.Appearance.Font = new Font("Segoe UI", 11);
+            txtSifre.Location = new Point(70, 160);
+            txtSifre.Width = 360;
+
+            btnGiris.Appearance.Font = new Font("Segoe UI Semibold", 11);
+            btnGiris.Appearance.BackColor = Color.FromArgb(0, 120, 215);
+            btnGiris.Appearance.ForeColor = Color.White;
+            btnGiris.Appearance.Options.UseBackColor = true;
+            btnGiris.Location = new Point(70, 230);
+            btnGiris.Size = new Size(360, 48);
+
+            btnKayit.Appearance.Font = new Font("Segoe UI", 11);
+            btnKayit.Location = new Point(70, 290);
+            btnKayit.Size = new Size(360, 48);
+        }
+
+        private void btnGiris_Click(object? sender, EventArgs e)
         {
             try
             {
@@ -47,7 +88,7 @@ namespace SmartTravel.Desktop
             }
         }
 
-        private void btnKayit_Click(object sender, EventArgs e)
+        private void btnKayit_Click(object? sender, EventArgs e)
         {
             try
             {
@@ -64,6 +105,10 @@ namespace SmartTravel.Desktop
             {
                 MessageBox.Show(ex.Message, "Hata");
             }
+        }
+
+        private void lblBaslik_Click(object sender, EventArgs e)
+        {
         }
     }
 }

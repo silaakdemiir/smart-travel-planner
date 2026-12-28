@@ -116,6 +116,7 @@
             btnCikis.Caption = "Çıkış";
             btnCikis.Id = 5;
             btnCikis.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnCikis.ImageOptions.SvgImage");
+            btnCikis.LargeWidth = 80;
             btnCikis.Name = "btnCikis";
             btnCikis.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             // 
@@ -211,7 +212,7 @@
             ribbonPageGroup1.ItemLinks.Add(btnYeniMekan);
             ribbonPageGroup1.ItemLinks.Add(btnMekanSil);
             ribbonPageGroup1.Name = "ribbonPageGroup1";
-            ribbonPageGroup1.Text = "Veri Yönetimi";
+            ribbonPageGroup1.Text = "Destinasyon İşlemleri";
             // 
             // ribbonPageGroup2
             // 
@@ -220,11 +221,12 @@
             ribbonPageGroup2.ItemLinks.Add(btnSilRota);
             ribbonPageGroup2.ItemLinks.Add(btnAsistanYeni);
             ribbonPageGroup2.Name = "ribbonPageGroup2";
-            ribbonPageGroup2.Text = "Planlama";
+            ribbonPageGroup2.Text = "Seyahat İşlemleri";
             // 
             // ribbonPageGroup3
             // 
             ribbonPageGroup3.ItemLinks.Add(btnCikis);
+            ribbonPageGroup3.ItemsLayout = DevExpress.XtraBars.Ribbon.RibbonPageGroupItemsLayout.TwoRows;
             ribbonPageGroup3.Name = "ribbonPageGroup3";
             ribbonPageGroup3.Text = "Oturum";
             // 

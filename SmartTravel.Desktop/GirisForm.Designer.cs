@@ -39,46 +39,50 @@
             // 
             // lblBaslik
             // 
-            lblBaslik.Appearance.Font = new Font("Times New Roman", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBaslik.Appearance.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             lblBaslik.Appearance.Options.UseFont = true;
+            lblBaslik.Appearance.Options.UseTextOptions = true;
+            lblBaslik.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             lblBaslik.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblBaslik.Location = new Point(200, 81);
+            lblBaslik.Location = new Point(0, 50);
             lblBaslik.Name = "lblBaslik";
-            lblBaslik.Size = new Size(370, 41);
+            lblBaslik.Size = new Size(480, 50);
             lblBaslik.TabIndex = 0;
-            lblBaslik.Text = "    Seyahat Rehberi'ne Hoş Geldiniz";
+            lblBaslik.Text = " ✈️Seyahat Rehberi";
+            lblBaslik.Click += lblBaslik_Click;
             // 
             // txtEposta
             // 
-            txtEposta.Location = new Point(289, 146);
+            txtEposta.Location = new Point(70, 130);
             txtEposta.Name = "txtEposta";
             txtEposta.Properties.NullValuePrompt = "E-posta";
-            txtEposta.Size = new Size(156, 22);
+            txtEposta.Size = new Size(320, 22);
             txtEposta.TabIndex = 1;
             // 
             // txtSifre
             // 
-            txtSifre.Location = new Point(289, 187);
+            txtSifre.Location = new Point(70, 185);
             txtSifre.Name = "txtSifre";
             txtSifre.Properties.NullValuePrompt = "Şifre";
             txtSifre.Properties.PasswordChar = '*';
-            txtSifre.Size = new Size(156, 22);
+            txtSifre.Properties.UseSystemPasswordChar = true;
+            txtSifre.Size = new Size(320, 22);
             txtSifre.TabIndex = 2;
             // 
             // btnGiris
             // 
-            btnGiris.Location = new Point(303, 242);
+            btnGiris.Location = new Point(70, 260);
             btnGiris.Name = "btnGiris";
-            btnGiris.Size = new Size(118, 36);
+            btnGiris.Size = new Size(320, 45);
             btnGiris.TabIndex = 3;
             btnGiris.Text = "Giriş Yap";
             btnGiris.Click += btnGiris_Click;
             // 
             // btnKayit
             // 
-            btnKayit.Location = new Point(303, 295);
+            btnKayit.Location = new Point(70, 315);
             btnKayit.Name = "btnKayit";
-            btnKayit.Size = new Size(118, 36);
+            btnKayit.Size = new Size(320, 45);
             btnKayit.TabIndex = 4;
             btnKayit.Text = "Kayıt Ol";
             // 
@@ -86,7 +90,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 16F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(478, 430);
             Controls.Add(btnKayit);
             Controls.Add(btnGiris);
             Controls.Add(txtSifre);

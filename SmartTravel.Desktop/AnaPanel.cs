@@ -8,11 +8,12 @@ namespace SmartTravel.Desktop
     public partial class AnaPanel : DevExpress.XtraBars.Ribbon.RibbonForm
     {
         private Kullanici _kullanici;
+        private Panel _solPanel = new Panel();
+        private DevExpress.XtraEditors.SimpleButton _btnHizli = new DevExpress.XtraEditors.SimpleButton();
 
         public AnaPanel(Kullanici kullanici)
         {
             InitializeComponent();
-            accordionMenu.Width = 280;
             _kullanici = kullanici;
 
             this.Text = "Seyahat Rehberi - " + kullanici.TamAd;
@@ -46,7 +47,50 @@ namespace SmartTravel.Desktop
             aceAsistan.Click += MenuOgesi_Click;
             aceCikis.Click += MenuOgesi_Click;
 
+            YanPaneliKur();
             AnaSayfayiAc();
+        }
+
+        private void YanPaneliKur()
+        {
+            int sira = this.Controls.GetChildIndex(accordionMenu);
+
+            _solPanel.Dock = DockStyle.Left;
+            _solPanel.Width = 260;
+
+            accordionMenu.Parent = _solPanel;
+            accordionMenu.Dock = DockStyle.Fill;
+
+            _btnHizli.Text = "☰  Hızlı Erişim";
+            _btnHizli.Dock = DockStyle.Top;
+            _btnHizli.Height = 40;
+            _btnHizli.Appearance.Font = new System.Drawing.Font("Segoe UI", 11, System.Drawing.FontStyle.Bold);
+            _btnHizli.Appearance.Options.UseFont = true;
+            _btnHizli.Click += HizliErisim_Click;
+            _solPanel.Controls.Add(_btnHizli);
+
+            this.Controls.Add(_solPanel);
+            this.Controls.SetChildIndex(_solPanel, sira);
+
+            accordionMenu.Appearance.Group.Normal.ForeColor = System.Drawing.Color.Black;
+            accordionMenu.Appearance.Group.Normal.Options.UseForeColor = true;
+            ribbonStatusBar.Visible = false;
+        }
+
+        private void HizliErisim_Click(object? sender, EventArgs e)
+        {
+            if (accordionMenu.Visible)
+            {
+                accordionMenu.Visible = false;
+                _solPanel.Width = 45;
+                _btnHizli.Text = "☰";
+            }
+            else
+            {
+                accordionMenu.Visible = true;
+                _solPanel.Width = 260;
+                _btnHizli.Text = "☰  Hızlı Erişim";
+            }
         }
 
         private void SeritButonu_Click(object sender, ItemClickEventArgs e)
